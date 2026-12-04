@@ -75,6 +75,11 @@
 
 # 09/11/2026 : guides SEO (constructeur, construction durable, comparatif parpaing)
 [[redirects]]
+  from = "/mon-projet.html"
+  to = "/mon-projet"
+  status = 301
+
+[[redirects]]
   from = "/plans-maison-corse.html"
   to = "/plans-maison-corse"
   status = 301
@@ -102,13 +107,13 @@
 # 15/09/2026 : estimation immédiate mise en retrait (décision de Frédéric) — la page reste dans le dépôt, prête à revenir
 [[redirects]]
   from = "/prix-construction-maison-corse"
-  to = "/demande-etude-nudura"
+  to = "/mon-projet"
   status = 302
   force = true
 
 [[redirects]]
   from = "/prix-construction-maison-corse.html"
-  to = "/demande-etude-nudura"
+  to = "/mon-projet"
   status = 302
   force = true
 
