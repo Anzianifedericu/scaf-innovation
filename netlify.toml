@@ -75,6 +75,11 @@
 
 # 09/11/2026 : guides SEO (constructeur, construction durable, comparatif parpaing)
 [[redirects]]
+  from = "/plans-maison-corse.html"
+  to = "/plans-maison-corse"
+  status = 301
+
+[[redirects]]
   from = "/constructeur-maison-corse.html"
   to = "/constructeur-maison-corse"
   status = 301
