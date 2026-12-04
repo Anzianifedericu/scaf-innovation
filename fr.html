@@ -635,7 +635,19 @@
 
   /* project type cards */
   .grid-projects{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
-  .proj-card{background:var(--sable); border:1px solid var(--ligne); padding:22px 18px 24px;}
+    .pj-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;-webkit-overflow-scrolling:touch;}
+  .pj-tabs button{flex:none;font:inherit;font-weight:600;font-size:.95rem;padding:11px 18px;border-radius:999px;border:1.5px solid var(--ligne);background:var(--sable);color:var(--nuit);cursor:pointer;white-space:nowrap;}
+  .pj-tabs button[aria-selected="true"]{background:var(--terracotta);border-color:var(--terracotta);color:#fff;}
+  .pj-panel{display:grid;grid-template-columns:1fr;gap:20px;background:var(--sable);border:1px solid var(--ligne);padding:16px;margin-bottom:18px;}
+  .pj-panel[hidden]{display:none;}
+  .pj-photo{margin:0;} .pj-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;}
+  .pj-photo figcaption{font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:#6B6457;margin-top:6px;}
+  .pj-texte h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.35rem;margin-bottom:8px;}
+  .pj-texte p{color:#544F44;} .pj-texte ul{margin:12px 0 16px 1.1rem;padding:0;color:#3d382f;line-height:1.6;} .pj-texte li::marker{color:var(--terracotta);}
+  .pj-liens{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;} .pj-liens a:not(.btn){font-size:.93rem;}
+  @media (min-width:860px){.pj-panel{grid-template-columns:1fr 1.1fr;gap:34px;padding:26px;align-items:center;}}
+  .tech3{grid-template-columns:repeat(3,1fr);} @media (max-width:760px){.grid-4.tech3{grid-template-columns:1fr;}}
+.proj-card{background:var(--sable); border:1px solid var(--ligne); padding:22px 18px 24px;}
   .proj-icon{width:100%; height:84px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:16px;}
   .proj-card h3{font-family:'IBM Plex Sans',sans-serif; font-weight:600; font-size:1rem; margin-bottom:6px;}
   .proj-card p{font-size:0.88rem; color:#544F44;}
@@ -860,7 +872,7 @@
       </div>
     </div>
     <div class="wrap" style="margin-top:48px;">
-      <div class="grid-4" style="grid-template-columns:repeat(3,1fr); max-width:900px; margin:0 auto;">
+      <div class="grid-4 tech3" style="max-width:900px; margin:0 auto;">
         <div class="card reveal is-visible" style="text-align:center; padding:20px 16px 24px;">
           <video src="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/v-eca7d028.mp4" poster="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/v-eca7d028.jpg" autoplay muted loop playsinline preload="none" style="width:100%; height:auto; margin-bottom:14px;"></video>
           <h3>DuraFold</h3>
@@ -902,24 +914,50 @@
       <div class="section-head reveal is-visible">
         <span class="eyebrow">Quel que soit votre projet</span>
         <h2>Vos projets en système Nudura</h2>
-        <p>Le système s'adapte à tous types de constructions, en neuf comme en extension.</p>
+        <p>Choisissez votre type de projet : ce que nous faisons, un exemple réel, et la suite pour avancer.</p>
       </div>
-      <div class="grid-projects">
-        <div class="proj-card reveal is-visible">
-          <h3>Villa individuelle</h3>
-          <p>Maison sur-mesure, de plain-pied ou à étage, pensée pour votre terrain.</p>
+      <div class="pj">
+        <div class="pj-tabs" role="tablist" aria-label="Type de projet">
+          <button type="button" role="tab" id="pjt-villa" aria-controls="pj-villa" aria-selected="true">Villa</button>
+          <button type="button" role="tab" id="pjt-extension" aria-controls="pj-extension" aria-selected="false">Extension</button>
+          <button type="button" role="tab" id="pjt-programme" aria-controls="pj-programme" aria-selected="false">Programme</button>
+          <button type="button" role="tab" id="pjt-pro" aria-controls="pj-pro" aria-selected="false">Bâtiment pro</button>
         </div>
-        <div class="proj-card reveal is-visible">
-          <h3>Extension</h3>
-          <p>Agrandissement de l'habitat existant, en continuité thermique et structurelle.</p>
+        <div class="pj-panel" role="tabpanel" id="pj-villa" aria-labelledby="pjt-villa">
+          <figure class="pj-photo"><img src="/assets/capcorse-enduit.webp" alt="Villa couverte en tuiles à Pietracorbara, enduit de façade en cours" loading="lazy" decoding="async"><figcaption>Villa à Pietracorbara, Cap Corse</figcaption></figure>
+          <div class="pj-texte">
+            <h3>Villa individuelle</h3>
+            <p>Une maison sur mesure, de plain-pied ou à étage, dessinée pour votre terrain, qu'il soit plat ou en pente. Nous réalisons le gros œuvre hors d'eau ou la maison clé en main.</p>
+            <ul><li>Murs en béton armé, isolés des deux côtés</li><li>Gros œuvre hors d'eau à partir de 950&nbsp;€ TTC le m², prix confirmé après étude</li><li>Première villa construite à Vescovato en 2013</li></ul>
+            <p class="pj-liens"><a class="btn" href="/mon-projet">Démarrer mon projet</a> <a href="/plans-maison-corse">Voir des plans</a> <a href="/realisations-fr">Voir nos villas</a></p>
+          </div>
         </div>
-        <div class="proj-card reveal is-visible">
-          <h3>Programme résidentiel</h3>
-          <p>Plusieurs villas ou lots regroupés, avec un chiffrage cohérent sur l'ensemble.</p>
+        <div class="pj-panel" role="tabpanel" id="pj-extension" aria-labelledby="pjt-extension">
+          <figure class="pj-photo"><img src="/assets/borgo-plancher.webp" alt="Soubassement Nudura et hourdis isolants avant coulage du plancher à Borgo" loading="lazy" decoding="async"><figcaption>Soubassement Nudura et plancher isolant, Borgo</figcaption></figure>
+          <div class="pj-texte">
+            <h3>Extension</h3>
+            <p>Agrandir une maison ou un bâtiment existant avec le même mur isolé qu'en construction neuve. Les blocs sont légers et se portent à la main : utile quand l'accès est étroit ou qu'une grue ne passe pas.</p>
+            <ul><li>Pas de grue pour les blocs</li><li>Étude à partir de vos plans ou de photos de l'existant</li><li>Raccord à l'existant étudié au cas par cas</li></ul>
+            <p class="pj-liens"><a class="btn" href="/demande-etude-nudura">Parler de mon extension</a> <a href="/construire-terrain-pente-corse">Accès difficile, terrain en pente</a></p>
+          </div>
         </div>
-        <div class="proj-card reveal is-visible">
-          <h3>Bâtiment professionnel</h3>
-          <p>Local d'activité ou bâtiment tertiaire, avec les mêmes garanties techniques.</p>
+        <div class="pj-panel" role="tabpanel" id="pj-programme" aria-labelledby="pjt-programme">
+          <figure class="pj-photo"><img src="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/i-353bb12a.webp" alt="Les deux villas mitoyennes de Borgo, murs Nudura montés avant coulage du béton" loading="lazy" decoding="async"><figcaption>Villas jumelées, Borgo</figcaption></figure>
+          <div class="pj-texte">
+            <h3>Programme résidentiel</h3>
+            <p>Plusieurs villas ou logements sur un même terrain : un seul système constructif, un chiffrage cohérent sur l'ensemble des lots, un chantier qui avance vite.</p>
+            <ul><li>Villas jumelées de Borgo : gros œuvre hors d'eau en trois semaines de construction</li><li>Habitations jusqu'à R+3, dans le domaine de l'Avis Technique du procédé</li><li>Un seul interlocuteur pour tous les lots</li></ul>
+            <p class="pj-liens"><a class="btn" href="/demande-etude-nudura">Présenter mon programme</a> <a href="/realisations-fr">Voir les villas jumelées</a></p>
+          </div>
+        </div>
+        <div class="pj-panel" role="tabpanel" id="pj-pro" aria-labelledby="pjt-pro">
+          <figure class="pj-photo"><img src="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/i-c95375fa.webp" alt="Extension d'une cave à vin à Tallone, charpente métallique et murs Nudura en cours de montage" loading="lazy" decoding="async"><figcaption>Cave à vin, Tallone</figcaption></figure>
+          <div class="pj-texte">
+            <h3>Bâtiment professionnel</h3>
+            <p>Commerce, bureaux, local d'activité, établissement recevant du public : le procédé est couvert par son Avis Technique pour ces usages, avec la même structure en béton armé et la même isolation intégrée.</p>
+            <ul><li>Commerces, bureaux et ERP, dans le domaine d'emploi de l'Avis Technique</li><li>Structure et isolation montées en une seule étape</li><li>Exemple réalisé : l'extension d'une cave à vin à Tallone</li></ul>
+            <p class="pj-liens"><a class="btn" href="/demande-etude-nudura">Parler de mon bâtiment</a> <a href="/realisations-fr">Voir la cave de Tallone</a></p>
+          </div>
         </div>
       </div>
     </div>
@@ -1165,4 +1203,9 @@ if ('serviceWorker' in navigator) {
   }
 </script>
 <script src="/scaf-contact.js" defer data-avis></script>
+<script>
+(function(){var t=[].slice.call(document.querySelectorAll('.pj-tabs [role=tab]')); if(!t.length) return;
+function voir(b){t.forEach(function(x){var on=x===b; x.setAttribute('aria-selected',on?'true':'false'); document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+t.forEach(function(b){b.addEventListener('click',function(){voir(b);});}); voir(t[0]);})();
+</script>
 </body></html>
