@@ -2397,14 +2397,21 @@ function rendreSceneBase(){
     const anti = aireSignee(niv) > 0;
     // Le mur Nudura est un complexe : PSE, beton, PSE. Le representer d'un
     // seul aplat ferait perdre ce qui fait le produit.
-    const ep = EPS_PSE, vb = (niv.epaisseur ?? 152) / 1000;
+    // epaisseur d'isolant deduite du hors-tout : 67 mm en standard, 102 mm en XR35
+    const vb = (niv.epaisseur ?? 152) / 1000, ep = Math.max(0.02, (epMur - vb) / 2);
     const bord = p => p.map(q=>`${q.x},${-q.y}`).join(' ');
     const c0 = contour;                                   // nu exterieur
     const c1 = versInterieur(contour, ep, anti);          // fin du PSE exterieur
     const c2 = versInterieur(contour, ep + vb, anti);     // fin du beton
     const c3 = versInterieur(contour, epMur, anti);        // nu interieur
 
-    g+=`<path d="M ${bord(c0)} Z M ${bord(c3)} Z" fill="#E7E2D6" fill-rule="evenodd"/>`;
+    // isolant en clair, beton hachure : le mur se lit comme sur un plan d'architecte
+    const hbM = tr*4;
+    g+=`<defs><pattern id="hbMur" width="${hbM}" height="${hbM}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${hbM}" height="${hbM}" fill="#8C877E"/><line x1="0" y1="0" x2="0" y2="${hbM}" stroke="#5F5A52" stroke-width="${hbM*.3}"/></pattern></defs>`;
+    g+=`<path d="M ${bord(c0)} Z M ${bord(c3)} Z" fill="#F6EBCF" fill-rule="evenodd"/>`;
+    g+=`<path d="M ${bord(c1)} Z M ${bord(c2)} Z" fill="url(#hbMur)" fill-rule="evenodd"/>`;
+    g+=`<polygon points="${bord(c1)}" fill="none" stroke="#1A1916" stroke-width="${tr*0.35}" stroke-linejoin="miter"/>`;
+    g+=`<polygon points="${bord(c2)}" fill="none" stroke="#1A1916" stroke-width="${tr*0.35}" stroke-linejoin="miter"/>`;
     g+=`<polygon points="${bord(c0)}" fill="none" stroke="#1A1916" stroke-width="${tr*1.2}" stroke-linejoin="miter"/>`;
     g+=`<polygon points="${bord(c3)}" fill="none" stroke="#1A1916" stroke-width="${tr*0.7}" stroke-linejoin="miter"/>`;
 
