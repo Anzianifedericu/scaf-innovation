@@ -635,7 +635,28 @@
 
   /* project type cards */
   .grid-projects{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
-    .pj-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;-webkit-overflow-scrolling:touch;}
+    .bn-grille{display:grid;grid-template-columns:1fr;gap:12px;}
+  @media (min-width:700px){.bn-grille{grid-template-columns:1fr 1fr;}} @media (min-width:1060px){.bn-grille{grid-template-columns:repeat(3,1fr);}}
+  .bn{background:var(--blanc-mur);border:1px solid var(--ligne);align-self:start;}
+  .bn summary{list-style:none;cursor:pointer;padding:20px 44px 20px 20px;position:relative;display:block;}
+  .bn summary::-webkit-details-marker{display:none;}
+  .bn summary::after{content:"+";position:absolute;right:18px;top:18px;font-family:'IBM Plex Mono',monospace;font-size:1.4rem;color:var(--terracotta);line-height:1;}
+  .bn[open] summary::after{content:"–";}
+  .bn-num{display:block;font-family:'Fraunces',serif;font-weight:700;font-size:2.1rem;line-height:1.05;color:var(--terracotta);}
+  .bn-t{display:block;font-weight:600;font-size:1.08rem;margin-top:8px;}
+  .bn-s{display:block;font-size:.88rem;color:#6B6457;margin-top:2px;}
+  .bn-d{padding:0 20px 20px;} .bn-d p{font-size:.94rem;color:#544F44;margin-bottom:10px;} .bn-d a{font-size:.93rem;font-weight:600;}
+  .ch-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;-webkit-overflow-scrolling:touch;}
+  .ch-etape{flex:0 0 82%;max-width:380px;margin:0;scroll-snap-align:start;background:#352F28;border:1px solid #4A433A;}
+  @media (min-width:700px){.ch-etape{flex-basis:320px;}}
+  .ch-etape img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;}
+  .ch-etape figcaption{padding:16px 16px 20px;} .ch-etape h3{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:1.05rem;margin-bottom:6px;color:var(--blanc-mur);}
+  .ch-etape p{font-size:.9rem;color:#D8D2C2;}
+  .ch-liens{margin-top:22px;line-height:2;} .section.dark .ch-liens a{color:var(--terracotta-soft);}
+  .fq{border-bottom:1px solid var(--ligne);} .fq summary{cursor:pointer;font-weight:600;font-size:1.05rem;padding:16px 34px 16px 0;list-style:none;position:relative;}
+  .fq summary::-webkit-details-marker{display:none;} .fq summary::after{content:"+";position:absolute;right:4px;top:13px;font-family:'IBM Plex Mono',monospace;font-size:1.4rem;color:var(--terracotta);}
+  .fq[open] summary::after{content:"–";} .fq p{padding:0 0 18px;color:#544F44;}
+  .pj-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;-webkit-overflow-scrolling:touch;}
   .pj-tabs button{flex:none;font:inherit;font-weight:600;font-size:.95rem;padding:11px 18px;border-radius:999px;border:1.5px solid var(--ligne);background:var(--sable);color:var(--nuit);cursor:pointer;white-space:nowrap;}
   .pj-tabs button[aria-selected="true"]{background:var(--terracotta);border-color:var(--terracotta);color:#fff;}
   .pj-panel{display:grid;grid-template-columns:1fr;gap:20px;background:var(--sable);border:1px solid var(--ligne);padding:16px;margin-bottom:18px;}
@@ -794,121 +815,24 @@
     </div>
   </section>
 
-  <!-- MA MAISON NUDURA : le parcours de creation -->
-  <section class="section maison3d" id="ma-maison">
-    <div class="wrap m3-grid">
-      <div>
-        <span class="eyebrow">Nouveau — gratuit et sans inscription</span>
-        <h2>Imaginez-vous déjà chez vous</h2>
-        <p class="m3-lede">Dessinez votre future maison en quelques minutes, nommez vos pièces, choisissez vos murs Nudura
-           et visitez-la en 3D. Quand elle vous plaît, envoyez-la nous : nous vous répondons avec une étude personnalisée.</p>
-        <ol class="m3-etapes">
-          <li><b>Partez d'un modèle</b> ou dessinez votre plan — même celui de votre architecte.</li>
-          <li><b>Nommez vos pièces</b> : leur surface se calcule toute seule.</li>
-          <li><b>Choisissez vos murs Nudura</b> : Essentiel, Renforcé ou Haute isolation.</li>
-          <li><b>Visitez-la en 3D</b> : couleur de façade, menuiseries, tuiles, soleil.</li>
-        </ol>
-        <a href="/calculateur?parcours=1" class="btn">Créer ma maison en 3D</a>
-      </div>
-      <figure class="m3-visuel">
-        <img src="/assets/maison-3d-interieur.webp" alt="Maquette 3D d'une villa en L créée avec l'outil SCAF : séjour-cuisine, chambres, salles d'eau et garage, chaque pièce avec sa surface" width="920" height="780" loading="lazy" decoding="async">
-        <figcaption>Une villa en L créée en quelques clics, vue de l'intérieur</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- POURQUOI -->
   <section class="section" id="pourquoi">
     <div class="wrap">
       <div class="section-head reveal is-visible">
-        <span class="eyebrow">Adapté au terrain corse</span>
-        <h2>Un mur pensé pour l'île</h2>
-        <p>La Corse impose ses propres contraintes à la construction. Le système Nudura a été conçu pour y répondre directement.</p>
+        <span class="eyebrow">Mesuré, pas promis</span>
+        <h2>Ce que vous y gagnez, chiffres à l'appui</h2>
+        <p>Six raisons de construire en béton isolé, chacune avec sa preuve. Touchez une carte pour le détail.</p>
       </div>
-      <div class="grid-4">
-        <div class="card reveal is-visible"><h3>Structure monolithique</h3><p>Un mur en béton armé coulé d'un seul tenant, sans joint de maçonnerie, isolé des deux côtés.</p></div>
-        <div class="card reveal is-visible"><h3>Vent et libeccio</h3><p>La continuité du mur limite les déformations et les infiltrations d'air, même par vent fort.</p></div>
-        <div class="card reveal is-visible"><h3>Chaleur méditerranéenne</h3><p>L'isolant haute densité garde une température stable, été comme hiver.</p></div>
-        <div class="card reveal is-visible"><h3>Conformité RE2020</h3><p>De bonnes performances thermiques natives, sans empiler les matériaux.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIDEO -->
-  <section class="section" id="video" style="padding-top:64px; background:var(--blanc-mur);">
-    <div class="wrap" style="text-align:center;">
-      <div class="section-head reveal is-visible" style="margin:0 auto 24px;">
-        <span class="eyebrow">Voir le système en action</span>
-        <h2>Nudura, la vidéo</h2>
-        <p>Le principe du coffrage isolant Nudura, expliqué en images.</p>
-      </div>
-      <a href="/video-fr" class="btn reveal is-visible">Regarder la vidéo</a>
-    </div>
-  </section>
-
-  <!-- NET ZERO -->
-  <section class="section" id="net-zero" style="background:var(--blanc-mur);">
-    <div class="wrap">
-      <div class="section-head reveal is-visible">
-        <span class="eyebrow">Construction net zéro</span>
-        <h2>Les CIB Nudura pour la construction net zéro</h2>
-        <p>Les coffrages isolants pour béton (CIB) Nudura® sont la méthode idéale pour construire des maisons et des structures commerciales nettes zéro. Les CIB offrent une efficacité énergétique inégalée qui est essentielle pour réduire l'empreinte carbone d'un bâtiment et les exigences de chauffage et de climatisation.</p>
-      </div>
-      <p class="reveal is-visible" style="font-size:1rem; color:#4B453B; max-width:70ch;">Les blocs de CIB offrent également une étanchéité supérieure à l'air de l'enveloppe du bâtiment, ce qui minimise les fuites d'air indésirables et améliore la conservation de l'énergie. En intégrant Nudura dans vos conceptions de bâtiments à énergie zéro, vous optimisez non seulement le rendement thermique, mais vous répondez également à des normes environnementales strictes et contribuez à un avenir plus durable.</p>
-    </div>
-  </section>
-
-  <!-- NOS PRODUITS -->
-  <section class="section" id="produits">
-    <div class="wrap contact-grid">
-      <div class="reveal is-visible">
-        <span class="eyebrow">Le bloc Nudura</span>
-        <h2>Produits pour toutes les applications</h2>
-        <p style="font-size:1rem; color:#4B453B;">Nos coffrages et panneaux isolés pour béton (CIB) offrent une efficacité énergétique et une durabilité supérieures qui conviennent à diverses applications de construction. Ces produits sont conçus pour simplifier la construction tout en offrant une performance thermique et une intégrité structurelle améliorées.</p>
-        <a href="/produits-fr" class="btn" style="margin-top:22px; display:inline-block;">Voir tous nos produits</a>
-      </div>
-      <div class="reveal is-visible" style="display:flex; justify-content:center;">
-        <img src="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/i-bloc.webp" alt="Bloc Nudura Standard, coffrage isolant pour béton" loading="lazy" style="width:100%; max-width:340px; height:auto; border:1px solid var(--ligne);" decoding="async" width="1079" height="1400">
-      </div>
-    </div>
-    <div class="wrap" style="margin-top:48px;">
-      <div class="grid-4 tech3" style="max-width:900px; margin:0 auto;">
-        <div class="card reveal is-visible" style="text-align:center; padding:20px 16px 24px;">
-          <video src="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/v-eca7d028.mp4" poster="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/v-eca7d028.jpg" autoplay muted loop playsinline preload="none" style="width:100%; height:auto; margin-bottom:14px;"></video>
-          <h3>DuraFold</h3>
-          <p>Le bloc pliable, livré à plat pour réduire l'encombrement transport et le stockage sur chantier.</p>
-        </div>
-        <div class="card reveal is-visible" style="text-align:center; padding:20px 16px 24px;">
-          <video src="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/v-95468df5.mp4" poster="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/v-95468df5.jpg" autoplay muted loop playsinline preload="none" style="width:100%; height:auto; margin-bottom:14px;"></video>
-          <h3>DuraLok</h3>
-          <p>Le bloc standard, à emboîtement rapide, pour la majorité des murs porteurs.</p>
-        </div>
-        <div class="card reveal is-visible" style="text-align:center; padding:20px 16px 24px;">
-          <video src="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/v-650513d7.mp4" poster="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/v-650513d7.jpg" autoplay muted loop playsinline preload="none" style="width:100%; height:auto; margin-bottom:14px;"></video>
-          <h3>DuraMax</h3>
-          <p>Le bloc grande hauteur, pour accélérer le montage des murs les plus longs.</p>
-        </div>
+      <div class="bn-grille">
+        <details class="bn"><summary><span class="bn-num">R&nbsp;=&nbsp;3,0</span><span class="bn-t">Chaude l'hiver, protégée l'été</span><span class="bn-s">isolant continu des deux côtés du béton</span></summary><div class="bn-d"><p>Le béton est enveloppé d'isolant sur ses deux faces, sans interruption aux angles. Il n'y a pas d'étape d'isolation à ajouter ensuite, ni de pont thermique entre la structure et l'isolant. Résistance thermique du mur standard : R&nbsp;=&nbsp;3,00&nbsp;m²·K/W, valeur de l'Avis Technique. Pour le confort d'été, nous travaillons aussi l'orientation, les protections solaires et les planchers.</p><a href="/construction-durable-corse">Construire durable en Corse →</a></div></details>
+        <details class="bn"><summary><span class="bn-num">0,36</span><span class="bn-t">Pas de courants d'air</span><span class="bn-s">mesuré sur une villa que nous avons construite</span></summary><div class="bn-d"><p>Sur une villa Nudura que nous avons construite, le test d'étanchéité à l'air de 2016 a mesuré 0,36&nbsp;m³/(h·m²), pour un seuil réglementaire de 0,6 en maison individuelle. Moins d'air qui s'échappe, c'est moins de chauffage l'hiver et moins de climatisation l'été.</p><a href="/construction-durable-corse">Voir la mesure en détail →</a></div></details>
+        <details class="bn"><summary><span class="bn-num">52&nbsp;dB</span><span class="bn-t">Du calme à l'intérieur</span><span class="bn-s">affaiblissement acoustique du mur</span></summary><div class="bn-d"><p>Le mur standard, avec sa plaque de plâtre et son enduit, atteint un affaiblissement acoustique Rw de 52&nbsp;dB selon l'Avis Technique. Le béton plein atténue les bruits de la route, du voisinage et du vent.</p><a href="/nudura-fr">Le bloc coffrant isolant Nudura →</a></div></details>
+        <details class="bn"><summary><span class="bn-num">28,6&nbsp;cm</span><span class="bn-t">De la place gagnée</span><span class="bn-s">épaisseur du mur fini, isolation comprise</span></summary><div class="bn-d"><p>Un mur en parpaing avec son isolant dépasse souvent 35&nbsp;cm. Le mur Nudura standard fait 28,6&nbsp;cm, isolation comprise. Sur l'un de nos projets à étages de 322&nbsp;m², cela représente 18&nbsp;m² habitables en plus, à emprise égale.</p><a href="/maison-beton-isole-ou-parpaing">Béton isolé ou parpaing : le comparatif →</a></div></details>
+        <details class="bn"><summary><span class="bn-num">3&nbsp;semaines</span><span class="bn-t">Vite à l'abri</span><span class="bn-s">gros œuvre hors d'eau de nos villas jumelées à Borgo</span></summary><div class="bn-d"><p>À Borgo, deux villas jumelées ont été mises hors d'eau en trois semaines de construction proprement dite. Il faut y ajouter les délais d'études, d'approvisionnement et des autres corps de métier, que nous vous annonçons dès le départ.</p><a href="/realisations-fr">Voir ce chantier, étape par étape →</a></div></details>
+        <details class="bn"><summary><span class="bn-num">2013</span><span class="bn-t">Du solide, qui dure</span><span class="bn-s">notre première villa en Corse, habitée depuis</span></summary><div class="bn-d"><p>Un mur en béton armé coulé d'un seul tenant, du soubassement à la toiture, sans joint de maçonnerie. Notre première maison en Corse, à Vescovato, est habitée depuis 2013. Le procédé fait l'objet d'un Avis Technique du CSTB, qui fixe ses règles de mise en œuvre.</p><a href="/constructeur-maison-corse">Qui nous sommes →</a></div></details>
       </div>
     </div>
   </section>
 
-  <!-- TRACER SON PLAN -->
-  <section class="section" id="tracer" style="background:var(--nuit,#1F2420); color:#F4EEE1;">
-    <div class="wrap" style="text-align:center; max-width:720px;">
-      <span class="eyebrow" style="color:#9DBFA6;">Gratuit, sans engagement</span>
-      <h2 style="color:#F4EEE1;">Tracez le plan de votre maison</h2>
-      <p style="color:#C9C2B2; margin:14px auto 26px; max-width:56ch;">
-        Dessinez le contour de votre projet en quelques clics. Vous obtenez son périmètre,
-        son emprise au sol et sa surface de murs — et nous vous envoyons l'estimation
-        Nudura correspondante.
-      </p>
-      <a href="/tracer" style="display:inline-block; padding:14px 30px; border-radius:8px;
-         background:#3F6B4A; color:#fff; text-decoration:none; font-weight:600; font-size:1rem;">
-         Commencer mon plan</a>
-    </div>
-  </section>
-
-  <!-- VOS PROJETS -->
   <section class="section" id="projets" style="background:var(--blanc-mur);">
     <div class="wrap">
       <div class="section-head reveal is-visible">
@@ -963,7 +887,25 @@
     </div>
   </section>
 
-  <!-- REALISATIONS -->
+  <section class="section dark" id="chantier">
+    <div class="wrap">
+      <div class="section-head reveal is-visible">
+        <span class="eyebrow">Sur nos chantiers en Corse</span>
+        <h2>Votre maison, étape par étape</h2>
+        <p>Des fondations à l'enduit, voici ce qui se passe sur le terrain. Faites défiler les photos.</p>
+      </div>
+      <div class="ch-rail" tabindex="0" aria-label="Les étapes du chantier en photos">
+        <figure class="ch-etape"><img src="/assets/borgo-fondations.webp" alt="Semelles de fondation ferraillées à Borgo, blocs Nudura livrés et stockés sur le terrain" loading="lazy" decoding="async"><figcaption><span class="step-num">01</span><h3>Fondations</h3><p>Les semelles sont ferraillées puis coulées. Les blocs, livrés pliés à plat, attendent sur le terrain.</p></figcaption></figure>
+        <figure class="ch-etape"><img src="/assets/borgo-plancher.webp" alt="Soubassement Nudura monté à Borgo, hourdis isolants en place avant coulage du plancher" loading="lazy" decoding="async"><figcaption><span class="step-num">02</span><h3>Soubassement et plancher</h3><p>Le soubassement est monté, le plancher isolant est posé avant d'être coulé.</p></figcaption></figure>
+        <figure class="ch-etape"><img src="/assets/borgo2-ensemble.webp" alt="Villa en L à Borgo, murs Nudura montés sur toute la longueur, ouvertures et linteaux en place" loading="lazy" decoding="async"><figcaption><span class="step-num">03</span><h3>Montage des murs</h3><p>Les blocs s'emboîtent sans mortier. Ouvertures et linteaux sont en place avant le béton.</p></figcaption></figure>
+        <figure class="ch-etape"><img src="/assets/oletta-murs.webp" alt="Murs Nudura montés à Oletta, ouvertures en attente et bras de pompe à béton" loading="lazy" decoding="async"><figcaption><span class="step-num">04</span><h3>Coulage du béton</h3><p>Le béton arrive par pompe et remplit le mur d'un seul tenant, entre les deux isolants.</p></figcaption></figure>
+        <figure class="ch-etape"><img src="/assets/borgo-toiture.webp" alt="Villa à Borgo couverte en tuiles, murs Nudura montés" loading="lazy" decoding="async"><figcaption><span class="step-num">05</span><h3>Hors d'eau</h3><p>Charpente et tuiles posées : la maison est à l'abri, les autres corps de métier peuvent entrer.</p></figcaption></figure>
+        <figure class="ch-etape"><img src="/assets/capcorse-enduit.webp" alt="Villa de Pietracorbara couverte en tuiles, enduit de façade en cours" loading="lazy" decoding="async"><figcaption><span class="step-num">06</span><h3>Finitions</h3><p>Enduit de façade à l'extérieur, plaques de plâtre à l'intérieur.</p></figcaption></figure>
+      </div>
+      <p class="ch-liens"><a href="/realisations-fr">Voir nos chantiers en détail</a> · <a href="/constructeur-maison-corse#etapes">Comment se déroule votre projet</a> · <a href="/plans-maison-corse">La maison en coupe</a></p>
+    </div>
+  </section>
+
   <section class="section" id="realisations" style="background:var(--blanc-mur);">
     <div class="wrap">
       <div class="section-head reveal is-visible">
@@ -988,7 +930,6 @@
     </div>
   </section>
 
-  <!-- ZONES -->
   <section class="section" id="zones" style="background:var(--blanc-mur); padding-top:0;">
     <div class="wrap">
       <div class="section-head">
@@ -999,7 +940,6 @@
     </div>
   </section>
 
-  <!-- COMPARATIF -->
   <section class="section" id="comparatif">
     <div class="wrap">
       <div class="section-head reveal is-visible">
@@ -1016,31 +956,96 @@
             <tr><th>Isolation thermique</th><td class="yes">Intégrée, sans pont thermique</td><td class="no">Isolation rapportée en plus</td></tr>
             <tr><th>Étanchéité à l'air</th><td class="yes">Continue sur tout le mur</td><td class="no">Sensible aux joints</td></tr>
             <tr><th>Délai de montage</th><td class="yes">Rapide, un seul coulage</td><td class="no">Plus d'étapes successives</td></tr>
-            <tr><th>Finitions possibles</th><td class="yes">Enduit, bardage, pierre</td><td class="yes">Enduit, bardage, pierre</td></tr>
+            <tr><th>Finitions possibles</th><td class="yes">Enduit sur isolant, plaques de plâtre</td><td class="yes">Enduit, doublage isolant à ajouter</td></tr>
           </tbody>
         </table>
+      <p style="margin-top:18px;"><a href="/maison-beton-isole-ou-parpaing">Lire le comparatif complet, avantages de chaque solution compris →</a></p>
       </div>
     </div>
   </section>
 
-  <!-- CHANTIER -->
-  <section class="section dark" id="chantier">
-    <div class="wrap">
+  <section class="section maison3d" id="ma-maison">
+    <div class="wrap m3-grid">
+      <div>
+        <span class="eyebrow">Nouveau — gratuit et sans inscription</span>
+        <h2>Imaginez-vous déjà chez vous</h2>
+        <p class="m3-lede">Dessinez votre future maison en quelques minutes, nommez vos pièces, choisissez vos murs Nudura
+           et visitez-la en 3D. Quand elle vous plaît, envoyez-la nous : nous vous répondons avec une étude personnalisée.</p>
+        <ol class="m3-etapes">
+          <li><b>Partez d'un modèle</b> ou dessinez votre plan — même celui de votre architecte.</li>
+          <li><b>Nommez vos pièces</b> : leur surface se calcule toute seule.</li>
+          <li><b>Choisissez vos murs Nudura</b> : Essentiel, Renforcé ou Haute isolation.</li>
+          <li><b>Visitez-la en 3D</b> : couleur de façade, menuiseries, tuiles, soleil.</li>
+        </ol>
+        <a href="/calculateur?parcours=1" class="btn">Créer ma maison en 3D</a>
+      </div>
+      <figure class="m3-visuel">
+        <img src="/assets/maison-3d-interieur.webp" alt="Maquette 3D d'une villa en L créée avec l'outil SCAF : séjour-cuisine, chambres, salles d'eau et garage, chaque pièce avec sa surface" width="920" height="780" loading="lazy" decoding="async">
+        <figcaption>Une villa en L créée en quelques clics, vue de l'intérieur</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="produits">
+    <div class="wrap contact-grid">
+      <div class="reveal is-visible">
+        <span class="eyebrow">Le bloc Nudura</span>
+        <h2>Un bloc, trois idées simples</h2>
+        <p style="font-size:1rem; color:#4B453B;">Deux panneaux d'isolant reliés entre eux : on les empile, on pose les aciers, on coule le béton. Voici ce qui rend le système rapide à monter.</p>
+        <a href="/produits-fr" class="btn" style="margin-top:22px; display:inline-block;">Voir tous nos produits</a>
+      </div>
+      <div class="reveal is-visible" style="display:flex; justify-content:center;">
+        <img src="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/i-bloc.webp" alt="Bloc Nudura Standard, coffrage isolant pour béton" loading="lazy" style="width:100%; max-width:340px; height:auto; border:1px solid var(--ligne);" decoding="async" width="1079" height="1400">
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:48px;">
+      <div class="grid-4 tech3" style="max-width:900px; margin:0 auto;">
+        <div class="card reveal is-visible" style="text-align:center; padding:20px 16px 24px;">
+          <video src="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/v-eca7d028.mp4" poster="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/v-eca7d028.jpg" autoplay muted loop playsinline preload="none" style="width:100%; height:auto; margin-bottom:14px;"></video>
+          <h3>DuraFold</h3>
+          <p><b>Il se déplie.</b> Livré à plat, le bloc s'ouvre sur le chantier : moins de camions, moins de place perdue.</p>
+        </div>
+        <div class="card reveal is-visible" style="text-align:center; padding:20px 16px 24px;">
+          <video src="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/v-95468df5.mp4" poster="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/v-95468df5.jpg" autoplay muted loop playsinline preload="none" style="width:100%; height:auto; margin-bottom:14px;"></video>
+          <h3>DuraLok</h3>
+          <p><b>Il se verrouille.</b> Les blocs s'emboîtent et se bloquent entre eux, sans colle ni fil de fer.</p>
+        </div>
+        <div class="card reveal is-visible" style="text-align:center; padding:20px 16px 24px;">
+          <video src="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/v-650513d7.mp4" poster="https://crbvlowxxmspjnyculzl.supabase.co/storage/v1/object/public/site/v-650513d7.jpg" autoplay muted loop playsinline preload="none" style="width:100%; height:auto; margin-bottom:14px;"></video>
+          <h3>DuraMax</h3>
+          <p><b>Il est grand.</b> 2,44&nbsp;m de long sur 46&nbsp;cm de haut : plus d'un mètre carré de mur à chaque bloc, donc moins de joints.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="video" style="padding-top:64px; background:var(--blanc-mur);">
+    <div class="wrap" style="text-align:center;">
+      <div class="section-head reveal is-visible" style="margin:0 auto 24px;">
+        <span class="eyebrow">Voir le système en action</span>
+        <h2>Nudura, la vidéo</h2>
+        <p>Le principe du coffrage isolant Nudura, expliqué en images.</p>
+      </div>
+      <a href="/video-fr" class="btn reveal is-visible">Regarder la vidéo</a>
+    </div>
+  </section>
+
+  <section class="section" id="questions" style="background:var(--blanc-mur);">
+    <div class="wrap" style="max-width:820px;">
       <div class="section-head reveal is-visible">
-        <span class="eyebrow">De la fondation au mur fini</span>
-        <h2>Comment ça marche</h2>
-        <p>Le mur se construit en quatre étapes&nbsp;: on assemble le coffrage, puis on coule le béton à l'intérieur.</p>
+        <span class="eyebrow">Avant de se lancer</span>
+        <h2>Les questions qu'on nous pose le plus</h2>
       </div>
-      <div class="steps">
-        <div class="step reveal is-visible"><span class="step-num">01</span><h3>Empilage des blocs</h3><p>Les blocs Nudura s'emboîtent sans mortier, formant le coffrage des deux faces du mur.</p></div>
-        <div class="step reveal is-visible"><span class="step-num">02</span><h3>Ferraillage</h3><p>Les armatures sont positionnées selon le calcul de structure.</p></div>
-        <div class="step reveal is-visible"><span class="step-num">03</span><h3>Coulage du béton</h3><p>Le béton est coulé entre les deux parois isolantes, sans pont thermique.</p></div>
-        <div class="step reveal is-visible"><span class="step-num">04</span><h3>Finitions</h3><p>Enduit, bardage, pierre&nbsp;: toutes les finitions courantes s'appliquent directement sur l'isolant.</p></div>
-      </div>
+      <details class="fq"><summary>Combien ça coûte ?</summary><p>Comptez un gros œuvre hors d'eau à partir de 950&nbsp;€ TTC le m² pour une maison simple de plain-pied, hors terrain, terrassement et adaptation au sol. Le prix final dépend de la surface, du nombre de niveaux, du terrain et du niveau de finition : il est confirmé par l'étude, avec un devis détaillé phase par phase.</p></details>
+      <details class="fq"><summary>Combien de temps faut-il ?</summary><p>Cela dépend du projet. Exemple réel : à Borgo, deux villas jumelées ont été mises hors d'eau en trois semaines de construction proprement dite. Il faut y ajouter les délais d'études, d'approvisionnement et des autres corps de métier, que nous vous annonçons dès le départ.</p></details>
+      <details class="fq"><summary>Mon terrain est en pente, c'est possible ?</summary><p>Oui, c'est même fréquent en Corse. Les blocs, légers, se posent sans grue et le béton arrive par pompe. <a href="/construire-terrain-pente-corse">Voir notre page sur les terrains en pente</a>.</p></details>
+      <details class="fq"><summary>Je n'ai pas encore de plan, je fais comment ?</summary><p>Un croquis ou une simple idée suffit pour commencer. Décrivez votre projet en trois étapes, ou partez d'un de <a href="/plans-maison-corse">nos exemples de plans</a> : nous l'adaptons à votre terrain.</p></details>
+      <details class="fq"><summary>Faites-vous seulement le gros œuvre ?</summary><p>Non. Nous réalisons le gros œuvre, la mise hors d'eau, le clé en main, ainsi que la rénovation intérieure et extérieure. L'électricité et la plomberie sont confiées à des artisans partenaires.</p></details>
+      <details class="fq"><summary>Ce procédé est-il reconnu en France ?</summary><p>Oui. Le système Nudura fait l'objet d'un Avis technique du CSTB (Document Technique d'Application), qui fixe son domaine d'emploi et ses règles de mise en œuvre. Nous construisons dans ce cadre.</p></details>
+      <p style="margin-top:22px; display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center;"><a class="btn" href="/mon-projet">Mon projet en 3 étapes</a> <a href="/questions-frequentes">Toutes les questions</a></p>
     </div>
   </section>
 
-  <!-- POURQUOI SCAF -->
   <section class="section" id="scaf">
     <div class="wrap">
       <div class="section-head reveal is-visible">
@@ -1058,7 +1063,6 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
   <section class="section dark" id="contact">
     <div class="wrap contact-grid">
       <div class="reveal is-visible">

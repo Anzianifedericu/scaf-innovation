@@ -42,7 +42,7 @@
     var h = a.getAttribute('href') || '';
     if (/wa\.me\/33|api\.whatsapp\.com\/send\?phone/.test(h)) mesure('clic_whatsapp');
     else if (h.indexOf('tel:') === 0) mesure('clic_tel');
-    else if (h.indexOf('demande-etude-nudura') !== -1) mesure('clic_etude');
+    else if (h.indexOf('demande-etude-nudura') !== -1 || h.indexOf('mon-projet') !== -1) mesure('clic_etude');
   }, true);
 
   // ---------- Styles ----------
