@@ -358,7 +358,7 @@ function injectFooter() {
       </div>
     </div>
     <div class="wrap footer-bottom">
-      SARL SCAF Innovation — 775 Avenue de Valrose, 20290 Borgo — SIRET 791 805 906 00058
+      SARL SCAF Innovation — Siège : 775 Avenue de Valrose, 20290 Borgo · Dépôt : 683 allée Monte-Carlo, 20600 Furiani — SIRET 791 805 906 00058
     </div>
   `;
 }

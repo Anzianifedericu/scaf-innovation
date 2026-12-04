@@ -69,7 +69,7 @@ exports.handler = async (event) => {
         body: JSON.stringify({
           invite: String(res.invite).slice(0, 4000),
           instruction:
-            'Tu assistes Frederic Anziani, gerant de SCAF Innovation (SARL, Borgo, Haute-Corse). '
+            'Tu assistes Frederic Anziani, gerant de SCAF Innovation (SARL, siège à Borgo, dépôt à Furiani, Haute-Corse). '
             + 'SCAF distribue Nudura (coffrage isolant ICF), TEXSA (etancheite), des produits '
             + 'd entretien, et loue du materiel de chantier. Reponds en francais, brievement '
             + 'et concretement. Si tu ne sais pas, dis-le au lieu d inventer.',
