@@ -1,6 +1,6 @@
 # SCAF Innovation — contexte du projet
 
-Site et ERP de SCAF Innovation, SARL basée à Borgo (Haute-Corse),
+Site et ERP de SCAF Innovation, SARL basée à Furiani (Haute-Corse),
 distributeur exclusif Nudura en Corse. Nudura est un système de coffrage
 isolant à béton (ICF) : des blocs de polystyrène s'emboîtent, on coule le
 béton dedans, on obtient un mur isolé des deux côtés.
